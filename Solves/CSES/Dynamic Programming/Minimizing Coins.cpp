@@ -20,8 +20,8 @@ int main() {
     vll dp(x + 1, INF);
     dp[0] = 0;
     for (int i = 1; i <= x; i++) {
-        for (auto val : C) if (i - val >= 0) {
-            dp[i] = min(dp[i], dp[i - val] + 1);
+        for (int j = 0; j < n; j++) {
+            if (i - C[j] >= 0) dp[i] = min(dp[i], dp[i - C[j]] + 1);
         }
     }
 
