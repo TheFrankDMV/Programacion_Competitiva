@@ -1,16 +1,15 @@
 /*
  - Descripción:
-    ~ Árbol de Fenwick para actualizaciones de punto y consultas de suma en
-      prefijos/rangos. Es una versión corta y rápida de un segment tree para
-      operaciones que se puedan invertir.
-    ~ Los índices son 0-indexados y los rangos son semiabiertos [l, r).
+    ~ Árbol de Fenwick para actualizaciones de punto y consultas de suma
+      en prefijos y rangos. Alternativa compacta a un segment tree.
+    ~ Índices 0-indexados y rangos semiabiertos [l, r).
 
  - Inicialización:
-    ~ Fenwick(n) inicializa la estructura con n elementos en cero.
-    ~ Fenwick(A) inicializa la estructura con los valores del vector A.
+    ~ Fenwick(n) inicializa n elementos en cero.
+    ~ Fenwick(A) inicializa la estructura con los valores de A.
 
  - Funciones:
-    ~ add(pos, delta) suma delta al elemento en la posición pos.
+    ~ add(pos, delta) suma delta al elemento en pos.
     ~ prefix(r) devuelve la suma del prefijo [0, r).
     ~ query(l, r) devuelve la suma del rango [l, r).
     ~ lower_bound(x) devuelve la primera posición pos tal que
@@ -18,12 +17,11 @@
 
  - Advertencias:
     ~ lower_bound(x) requiere que todos los elementos sean no negativos.
-    ~ Si se cambia la operacion de la estructura, esta debe ser invertible.
 
  - Complejidad:
-    ~ O(n) inicializar
-    ~ O(log n) add, prefix, query, lower_bound
-    ~ Memoria: O(n)
+    ~ O(n) inicializar.
+    ~ O(log n) add, prefix, query, lower_bound.
+    ~ Memoria: O(n).
 */
 
 struct Fenwick {
@@ -55,8 +53,7 @@ struct Fenwick {
         for (; step; step >>= 1) {
             ll next = pos + step;
             if (next <= n && tot + bit[next] < x) {
-                pos += step;
-                tot += bit[pos];
+                pos = next; tot += bit[next];
             }
         }
         return pos;
