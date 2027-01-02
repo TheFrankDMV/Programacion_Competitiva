@@ -1,27 +1,26 @@
 /*
  - Descripción:
     ~ Segment tree recursivo para consultas en rangos y actualizaciones de punto.
-    ~ La versión incluida implementa suma en rango con actualizacion de punto.
+    ~ La versión incluida implementa suma de rango con actualización de punto.
     ~ Los índices son 0-indexados y los rangos son semiabiertos [l, r).
-    ~ La información de cada segmento se resume en Node, y la operación puede ser
-      cualquier monoide asociativo con elemento neutro (no necesita ser conmutativa).
+    ~ Cada segmento se resume en Node, que implementa un monoide: una operación
+      asociativa con elemento neutro. No requiere conmutatividad.
 
  - Inicialización:
     ~ SegTree(n) inicializa la estructura con n elementos neutros.
-    ~ SegTree(A) inicializa la estructura con los valores del vector A. Cada valor
-      debe poder convertirse a Node. Si es necesario, se debe cambiar el tipo de A
-      en el constructor y en build.
+    ~ SegTree(A) construye el árbol con los valores de cualquier vector<T>.
+      Sus elementos deben poder convertirse a Node.
 
  - Funciones:
-    ~ set(pos, val) asigna Node val en la posición pos.
-    ~ query(l, r) devuelve el resultado de combinar el rango [l, r) en orden.
-    ~ get(pos) devuelve el valor en la posición pos.
-    ~ all() devuelve el resultado de combinar todos los elementos.
+    ~ set(pos, val) asigna val en la posición pos.
+    ~ query(l, r) combina los elementos de [l, r) en orden.
+    ~ get(pos) devuelve el elemento en pos.
+    ~ all() devuelve la combinación de todos los elementos.
 
  - Advertencias:
-    ~ Node debe definir merge(a, b) y el valor neutro Node().
-    ~ Si se necesitan varios tipos de segment trees simultáneamente, conviene sacar
-      Node de la estructura y convertirla en template<class Node>.
+    ~ Node debe definir merge(a, b) y Node() como elemento neutro.
+    ~ Para utilizar distintos tipos de Node, conviene parametrizar SegTree
+      con template<class Node>.
 
  - Complejidad:
     ~ O(n) construir
@@ -49,10 +48,12 @@ struct SegTree {
         tree.assign(2 * sz, Node());
     }
 
-    SegTree(const vll& A): SegTree(ll(A.size())) {
+    template<class T>
+    SegTree(const vector<T>& A): SegTree(ll(A.size())) {
         build(A, 0, 0, sz);
     }
-    void build(const vll& A, ll x, ll lx, ll rx) {
+    template<class T>
+    void build(const vector<T>& A, ll x, ll lx, ll rx) {
         if (rx - lx == 1) {
             tree[x] = (lx < ll(A.size()) ? Node(A[lx]) : Node());
             return;
